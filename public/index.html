@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<title>Plattorna – jordens krafter formar landskapet, geografi åk 4–6</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Plattorna i geografi åk 4–6: titta på en bild av jordens krafter och tryck på det som stämmer. Plattgränser, vulkaner, jordbävningar, vittring, erosion och avlagring. Frågan skrivs och läses upp.">
+<meta name="theme-color" content="#FBF7EF">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div id="startskarm">
+  <div class="startinre">
+    <div id="startkotte" aria-hidden="true"></div>
+    <h1>Plattorna</h1>
+    <p class="starttext">Jordens krafter formar landskapet. En bild visas och du trycker på det som stämmer. Inne i jorden rör sig plattorna och bygger berg, vulkaner och jordbävningar. På ytan nöter vind, vatten och is ned berget och lämnar sand och grus efter sig. Rätt svar ger en stjärna, och fel kostar inget: du försöker igen.</p>
+    <button id="spela" class="play" type="button">Spela</button>
+    <p class="starttext liten">Åk 4–6, geografi. En runda tar ungefär fem minuter.</p>
+    <div class="larare">
+      <h2>För dig som är vuxen</h2>
+      <p><strong>Lgr22, geografi åk 4–6:</strong> ”Introduktion till jordens endogena och exogena processer, samt hur dessa formar och förändrar landskapet.” (GE.4-6.1.1)</p>
+      <p>Appen tränar jordens inre och yttre krafter i tre nivåer. Nivå 1: endogena processer – vad som händer vid en plattgräns när plattorna krockar (bergskedja), glider isär (magma stiger upp, vulkan), glider förbi varandra (jordbävning) eller när en havsplatta böjs ned (djuphavsgrav). Nivå 2: exogena processer – vittring och erosion genom frost, rinnande vatten, vind, glaciär och växtrötter. Nivå 3: vad krafterna lämnar efter sig – avlagring (delta, sanddyn, morän) och landformer som glaciärdalar och rundslipade stenar.</p>
+      <p>Varje scen ritas i kod och frågan skrivs och läses upp, så appen fungerar med ljudet avstängt. Ett fel kostar ingen stjärna; efter ett fel kommer en uppmaning att titta igen, efter två pulserar rätt kort. Kunskapskrav: Skolverket, Lgr22. Fakta: Sveriges geologiska undersökning (SGU), SMHI och läroböcker i geografi åk 4–6. Inga konton, ingen reklam, inga länkar ut, inga uppgifter om barn.</p>
+    </div>
+  </div>
+</div>
+
+<header id="hud" hidden>
+  <button id="nivaKnapp" type="button" aria-label="Byt nivå">Nivå 1</button>
+  <span class="stjarna" aria-hidden="true">★</span><span id="stjarnText" aria-label="stjärnor i denna nivå">0</span>
+  <span id="prickar" aria-hidden="true"></span>
+  <button id="ljud" type="button" aria-label="Stäng av ljudet" aria-pressed="true">🔊</button>
+</header>
+
+<main id="spel" hidden>
+  <div id="scen" aria-hidden="false"></div>
+  <p id="fragText">Titta på bilden och välj det som stämmer.</p>
+  <div id="kort"></div>
+  <p id="svarText" aria-live="polite"></p>
+  <div id="nastarad"><button id="nasta" type="button" hidden>Nästa</button></div>
+</main>
+
+<div id="ruta" hidden>
+  <div class="ruteinre">
+    <div id="rutaKotte" aria-hidden="true"></div>
+    <p id="rutaText"></p>
+    <p id="rutaSiffra"></p>
+    <button id="rutaKnapp" type="button">Nivå 2</button>
+  </div>
+</div>
+
+<script src="data.js"></script>
+<script src="ljud/lines.js"></script>
+<script src="ljud/rosten.js"></script>
+<script src="app.js"></script>
+<script src="https://www.skolappar.org/kotten.js" defer></script>
+</body>
+</html>
