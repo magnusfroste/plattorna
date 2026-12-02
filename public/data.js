@@ -72,11 +72,15 @@
     havsgrav: function () {
       var s = sky(false);
       s += vatten(300, 220, '#7FB4D6');
-      s += '<polygon points="560,300 1000,300 1000,430 560,430" fill="#9A8A72"/>';
-      s += '<polygon points="560,300 700,300 660,430 560,430" fill="#8A7A66"/>';
-      s += '<polygon points="560,300 760,300 640,420 540,420" fill="#7A6A56"/>';
-      s += '<rect x="540" y="330" width="70" height="120" fill="#2E4A63"/>';
-      s += pil(760, 210, 640, 320);
+      // havsplattan: botten under havet som böjer ned under kontinenten
+      s += '<path d="M0 400 L470 400 Q560 404 640 520 L0 520 Z" fill="#6E6152"/>';
+      s += '<path d="M0 400 L470 400 Q560 404 640 520" fill="none" stroke="#4A4238" stroke-width="4"/>';
+      // kontinenten ligger över
+      s += '<path d="M560 300 L1000 300 L1000 520 L640 520 Q600 400 560 300 Z" fill="#9A8A72"/>';
+      s += '<path d="M560 300 Q600 400 640 520" fill="none" stroke="#6E6758" stroke-width="4"/>';
+      // graven: en djup, mörk ränna där plattorna möts
+      s += '<path d="M470 400 Q560 404 640 520 Q600 400 560 300 Q520 360 470 400 Z" fill="#2E4A63"/>';
+      s += pil(260, 370, 470, 370);
       s += '<text x="300" y="230" text-anchor="middle" font-size="26" fill="#fff">hav</text>';
       s += '<text x="850" y="270" text-anchor="middle" font-size="26" fill="#5C5344">kontinent</text>';
       return s;
@@ -119,11 +123,18 @@
     },
     glaciar: function () {
       var s = sky(false) + mark(300, '#C8B89A');
+      // berg på båda sidor, glaciären fyller dalen mellan dem
+      s += berg(110, 300, 160, 190, '#8A7A66') + berg(900, 300, 170, 200, '#8A7A66');
+      s += '<polygon points="60,175 110,110 160,175 135,165 110,180 85,165" fill="#fff"/>';
+      s += '<polygon points="845,165 900,100 955,165 925,155 900,172 875,155" fill="#fff"/>';
       s += '<path d="M0 300 Q300 220 1000 300 L1000 430 L0 430 Z" fill="#DCEBF5"/>';
       s += '<path d="M0 300 Q300 220 1000 300" fill="none" stroke="#9CC0D8" stroke-width="5"/>';
       s += '<line x1="250" y1="255" x2="250" y2="330" stroke="#7FA8C4" stroke-width="4"/>';
       s += '<line x1="500" y1="245" x2="500" y2="330" stroke="#7FA8C4" stroke-width="4"/>';
       s += '<line x1="750" y1="255" x2="750" y2="330" stroke="#7FA8C4" stroke-width="4"/>';
+      // stenar som isen skrapar med sig under sig
+      s += '<path d="M0 430 L1000 430" stroke="#7FA8C4" stroke-width="4"/>';
+      s += '<circle cx="180" cy="420" r="9" fill="#7A6A56"/><circle cx="420" cy="418" r="12" fill="#8A7A66"/><circle cx="640" cy="421" r="8" fill="#7A6A56"/><circle cx="860" cy="419" r="11" fill="#8A7A66"/>';
       s += pil(300, 380, 700, 380, '#2E6FA3', 9);
       s += '<text x="500" y="475" text-anchor="middle" font-size="26" fill="#5C5344">glaciären rör sig framåt</text>';
       return s;
@@ -141,11 +152,13 @@
 
     /* Nivå 3 – vad krafterna lämnar efter sig */
     delta: function () {
-      var s = sky(false) + mark(240, '#C8B89A');
-      s += vatten(320, 200, '#7FB4D6');
-      s += '<path d="M420 240 L470 520 L560 520 L610 240 Z" fill="#7FB4D6"/>';
-      s += '<polygon points="470,340 610,340 560,470 520,470" fill="#D8C79C"/>';
-      s += '<path d="M520 400 L360 500 M520 400 L700 500 M520 400 L520 520" stroke="#5E93B8" stroke-width="7" fill="none"/>';
+      // sett ovanifrån: land överst, havet nederst, floden delar sig i en solfjäder av sand
+      var s = sky(false) + mark(240, '#B9C98F');
+      s += vatten(380, 140, '#7FB4D6');
+      s += '<path d="M500 380 Q470 380 300 520 L700 520 Q530 380 500 380 Z" fill="#D8C79C"/>';
+      s += '<path d="M300 520 Q500 440 700 520" fill="#D8C79C"/>';
+      s += '<path d="M480 240 Q470 310 500 380" stroke="#5E93B8" stroke-width="26" fill="none" stroke-linecap="round"/>';
+      s += '<path d="M500 380 Q440 440 360 510 M500 380 Q560 440 640 510 M500 380 L500 500 M500 380 Q470 450 430 505 M500 380 Q530 450 570 505" stroke="#5E93B8" stroke-width="8" fill="none" stroke-linecap="round"/>';
       s += '<text x="500" y="300" text-anchor="middle" font-size="26" fill="#2E4A63">floden når havet</text>';
       return s;
     },
@@ -162,21 +175,31 @@
     rullsten: function () {
       var s = sky(false) + mark(280, '#C8B89A');
       s += vatten(300, 220, '#7FB4D6');
-      s += '<ellipse cx="250" cy="420" rx="46" ry="30" fill="#9A8A72"/>';
-      s += '<ellipse cx="470" cy="400" rx="40" ry="28" fill="#9A8A72"/>';
-      s += '<polygon points="700,430 760,370 720,440 780,400" fill="#9A8A72"/>';
-      s += '<polygon points="850,440 900,380 880,450 930,410" fill="#9A8A72"/>';
+      // uppströms: kantiga stenar, nedströms: runda och släta
+      s += '<polygon points="90,440 120,380 170,370 200,410 180,450" fill="#9A8A72" stroke="#6E6152" stroke-width="3"/>';
+      s += '<polygon points="270,450 290,400 340,392 360,440" fill="#9A8A72" stroke="#6E6152" stroke-width="3"/>';
+      s += '<polygon points="440,445 470,405 510,415 520,448" fill="#9A8A72" stroke="#6E6152" stroke-width="3"/>';
+      s += '<ellipse cx="640" cy="425" rx="40" ry="26" fill="#9A8A72" stroke="#6E6152" stroke-width="3"/>';
+      s += '<ellipse cx="770" cy="430" rx="36" ry="24" fill="#9A8A72" stroke="#6E6152" stroke-width="3"/>';
+      s += '<ellipse cx="890" cy="432" rx="32" ry="22" fill="#9A8A72" stroke="#6E6152" stroke-width="3"/>';
+      s += '<path d="M752 420 q14 -8 26 -2 M874 424 q12 -7 22 -2 M624 414 q14 -8 28 -2" stroke="#BDB09A" stroke-width="4" fill="none" stroke-linecap="round"/>';
       s += pil(200, 340, 500, 340, '#2E6FA3', 8);
       s += '<text x="500" y="475" text-anchor="middle" font-size="26" fill="#5C5344">stenar rullar i floden</text>';
       return s;
     },
     moran: function () {
       var s = sky(false) + mark(320, '#C8B89A');
-      s += '<path d="M0 320 Q200 240 460 300 L460 320 L0 320 Z" fill="#DCEBF5"/>';
-      s += '<circle cx="520" cy="360" r="14" fill="#8A7A66"/><circle cx="560" cy="380" r="10" fill="#9A8A72"/>';
-      s += '<circle cx="600" cy="350" r="18" fill="#7A6A56"/><circle cx="650" cy="385" r="12" fill="#8A7A66"/>';
-      s += '<circle cx="700" cy="360" r="15" fill="#9A8A72"/><circle cx="750" cy="390" r="9" fill="#7A6A56"/>';
-      s += '<circle cx="810" cy="365" r="16" fill="#8A7A66"/><circle cx="860" cy="395" r="11" fill="#9A8A72"/>';
+      // glaciärens is som smälter: vit kant med smältvatten som droppar
+      s += '<path d="M0 200 Q260 190 440 260 L470 320 L0 320 Z" fill="#E8F2F9" stroke="#9CC0D8" stroke-width="5"/>';
+      s += '<path d="M120 230 L140 300 M260 228 L280 300 M380 250 L400 310" stroke="#9CC0D8" stroke-width="4"/>';
+      s += '<path d="M455 290 q6 14 0 20 q-6 -6 0 -20 Z" fill="#7FB4D6"/>';
+      // moränen: en vall av blandad sten och grus framför isen
+      s += '<path d="M480 400 Q520 330 660 326 Q800 330 900 400 Z" fill="#A8977C"/>';
+      s += '<circle cx="520" cy="380" r="14" fill="#8A7A66"/><circle cx="560" cy="360" r="10" fill="#9A8A72"/>';
+      s += '<circle cx="600" cy="345" r="18" fill="#7A6A56"/><circle cx="650" cy="370" r="12" fill="#8A7A66"/>';
+      s += '<circle cx="700" cy="345" r="15" fill="#9A8A72"/><circle cx="750" cy="372" r="9" fill="#7A6A56"/>';
+      s += '<circle cx="800" cy="360" r="16" fill="#8A7A66"/><circle cx="860" cy="388" r="11" fill="#9A8A72"/>';
+      s += '<circle cx="620" cy="390" r="5" fill="#6E6152"/><circle cx="690" cy="395" r="4" fill="#6E6152"/><circle cx="770" cy="392" r="5" fill="#6E6152"/>';
       s += '<text x="640" y="470" text-anchor="middle" font-size="26" fill="#5C5344">glaciären smälter bort</text>';
       return s;
     },
